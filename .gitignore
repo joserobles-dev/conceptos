@@ -1,0 +1,31 @@
+# Registros y archivos temporales de PHP y de los laboratorios locales
+*.log
+patrones_idempotencia.json
+arq_hex_reservas.json
+reservas.json
+notas.txt
+pedidos.log
+*.tmp
+*.cache
+
+# Dependencias y herramientas opcionales si se añaden en local
+/vendor/
+composer.phar
+.phpunit.result.cache
+
+# Variables de entorno y configuración local
+.env
+.env.*
+!.env.example
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
