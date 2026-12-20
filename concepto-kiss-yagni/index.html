@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KISS y YAGNI Visual · HTML/CSS/JS y PHP</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <h1>KISS y YAGNI visual: simple hoy, sin futuro ficticio</h1>
+      <p>Compara sobreingeniería frente a soluciones directas en HTML/CSS/JS y PHP 8.</p>
+    </header>
+
+    <nav id="tabs-ky" class="tabs" aria-label="Conceptos KISS y YAGNI"></nav>
+
+    <section class="controles" aria-label="Filtros">
+      <div class="grupo" role="group" aria-label="Lenguaje">
+        <button type="button" data-lang="web" aria-pressed="true">HTML / CSS / JS</button>
+        <button type="button" data-lang="php" aria-pressed="false">PHP 8</button>
+      </div>
+      <div class="grupo" role="group" aria-label="Enfoque">
+        <button type="button" data-modo="complejo" aria-pressed="false">Sobreingeniería</button>
+        <button type="button" data-modo="simple" aria-pressed="true">KISS / YAGNI</button>
+      </div>
+    </section>
+
+    <article class="tarjeta">
+      <h2 id="titulo-ky"></h2>
+      <p id="resumen-ky"></p>
+      <div id="diagrama-ky" class="diagrama" role="img"></div>
+      <pre><code id="codigo-ky"></code></pre>
+      <p id="nota-ky" class="nota"></p>
+    </article>
+
+    <section class="tarjeta" aria-label="Endpoint simple en PHP">
+      <h2>Endpoint directo en PHP (sin capas vacías)</h2>
+      <p>Una función pura valida y calcula el envío con los datos reales de hoy, sin fábricas ni plugins especulativos.</p>
+      <form id="ky-form" class="controles">
+        <label>
+          Subtotal (€)
+          <input name="subtotal" type="number" step="0.01" value="38.00" required>
+        </label>
+        <button type="submit">Calcular envío</button>
+      </form>
+      <pre><code id="ky-salida">Pulsa «Calcular envío» para invocar api/presupuesto.php.</code></pre>
+    </section>
+
+    <section class="tarjeta" aria-label="Prueba interactiva KISS y YAGNI">
+      <div class="controles">
+        <h2>Prueba interactiva: ¿qué sobra en este fragmento?</h2>
+        <strong id="quiz-marcador">Aciertos: 0 / 0 (0%)</strong>
+      </div>
+      <p id="quiz-meta"></p>
+      <pre><code id="quiz-codigo"></code></pre>
+      <div id="quiz-opciones" class="grupo" role="group" aria-label="Diagnóstico del fragmento"></div>
+      <p id="quiz-feedback" class="nota" aria-live="polite">
+        Identifica si el problema principal es KISS, YAGNI o si el código ya está bien resuelto.
+      </p>
+      <div class="grupo">
+        <button id="quiz-siguiente" type="button">Siguiente reto</button>
+        <button id="quiz-reiniciar" type="button">Reiniciar marcador</button>
+      </div>
+    </section>
+
+    <footer class="pie">
+      <button id="btn-exportar" type="button">Copiar ficha en Base64 (ES2026)</button>
+      <span id="estado" aria-live="polite"></span>
+    </footer>
+  </main>
+</body>
+</html>

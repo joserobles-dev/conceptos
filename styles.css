@@ -1,0 +1,194 @@
+:root {
+  color-scheme: light dark;
+  --acento: #2563eb;
+  --malo: #dc2626;
+  --bueno: #16a34a;
+  --borde: color-mix(in srgb, currentColor 20%, transparent);
+  --fondo-caja: color-mix(in srgb, currentColor 6%, transparent);
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem;
+  display: grid;
+  place-items: start center;
+}
+
+.app {
+  width: min(100%, 54rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.cabecera h1,
+.cabecera p,
+.tarjeta h2,
+.tarjeta p {
+  margin: 0;
+}
+
+.cabecera,
+.tarjeta {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tabs,
+.controles,
+.grupo,
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.controles {
+  justify-content: space-between;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.tarjeta {
+  padding: 1.25rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.75rem;
+  align-content: space-between;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+  flex: 1 1 12rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fff;
+  font-weight: 600;
+}
+
+.enlace-app {
+  display: inline-flex;
+  justify-content: center;
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--acento);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.enlace-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.diagrama {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--fondo-caja);
+}
+
+.diagrama[data-modo="malo"],
+.diagrama[data-modo="wet"],
+.diagrama[data-modo="complejo"],
+.diagrama[data-modo="sin"],
+.diagrama[data-modo="acoplado"] {
+  border-left: 4px solid var(--malo);
+}
+
+.diagrama[data-modo="bueno"],
+.diagrama[data-modo="dry"],
+.diagrama[data-modo="simple"],
+.diagrama[data-modo="con"],
+.diagrama[data-modo="limpio"] {
+  border-left: 4px solid var(--bueno);
+}
+
+.nodo {
+  padding: 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.nodo small {
+  opacity: 0.75;
+}
+
+pre {
+  margin: 0;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--fondo-caja);
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+
+.nota {
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--fondo-caja);
+}
+
+#quiz-feedback[data-resultado="ok"] {
+  border-left: 4px solid var(--bueno);
+}
+
+#quiz-feedback[data-resultado="error"] {
+  border-left: 4px solid var(--malo);
+}
+
+#quiz-opciones button[data-estado="correcta"] {
+  border-color: var(--bueno);
+  color: var(--bueno);
+  font-weight: 700;
+}
+
+#quiz-opciones button[data-estado="incorrecta"] {
+  border-color: var(--malo);
+  color: var(--malo);
+}

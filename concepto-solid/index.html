@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOLID Visual · HTML/CSS/JS y PHP</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <h1>SOLID visual: HTML/CSS/JS y PHP</h1>
+      <p>Pulsa una letra, alterna el lenguaje y compara el flujo acoplado frente al desacoplado.</p>
+    </header>
+
+    <nav id="tabs-solid" class="tabs" aria-label="Principios SOLID"></nav>
+
+    <section class="controles" aria-label="Filtros de visualización">
+      <div class="grupo" role="group" aria-label="Lenguaje">
+        <button type="button" data-lang="web" aria-pressed="true">HTML / CSS / JS</button>
+        <button type="button" data-lang="php" aria-pressed="false">PHP 8</button>
+      </div>
+      <div class="grupo" role="group" aria-label="Diseño">
+        <button type="button" data-modo="malo" aria-pressed="false">Acoplado (evitar)</button>
+        <button type="button" data-modo="bueno" aria-pressed="true">SOLID (aplicado)</button>
+      </div>
+    </section>
+
+    <article class="tarjeta">
+      <h2 id="titulo-principio"></h2>
+      <p id="resumen-principio"></p>
+
+      <div id="diagrama" class="diagrama" role="img"></div>
+
+      <pre><code id="codigo"></code></pre>
+      <p id="nota-clave" class="nota"></p>
+    </article>
+
+    <section class="tarjeta" aria-label="Laboratorio DIP con PHP">
+      <h2>Probar DIP contra PHP en vivo</h2>
+      <form id="dip-form" class="controles">
+        <label>
+          Adaptador inyectado
+          <select name="adaptador">
+            <option value="bizum">PasarelaBizum (tope 500 €)</option>
+            <option value="tarjeta">PasarelaTarjeta</option>
+          </select>
+        </label>
+        <label>
+          Importe (€)
+          <input name="importe" type="number" step="0.01" value="42.50" required>
+        </label>
+        <button type="submit">Validar cobro</button>
+      </form>
+      <pre><code id="dip-salida">Pulsa «Validar cobro» para invocar api/solid.php.</code></pre>
+    </section>
+	<section class="tarjeta" aria-label="Prueba interactiva SOLID">
+      <div class="controles">
+        <h2>Prueba interactiva: ¿qué principio rompe?</h2>
+        <strong id="quiz-marcador">Aciertos: 0 / 0</strong>
+      </div>
+
+      <p id="quiz-meta"></p>
+      <pre><code id="quiz-codigo"></code></pre>
+
+      <div id="quiz-opciones" class="grupo" role="group" aria-label="Elegir principio SOLID"></div>
+      <p id="quiz-feedback" class="nota" aria-live="polite">
+        Elige una letra (S, O, L, I o D) para comprobar tu respuesta.
+      </p>
+
+      <div class="grupo">
+        <button id="quiz-siguiente" type="button">Siguiente reto</button>
+        <button id="quiz-reiniciar" type="button">Reiniciar marcador</button>
+      </div>
+    </section>
+
+    <footer class="pie">
+      <button id="btn-exportar" type="button">Copiar ficha en Base64 (ES2026)</button>
+      <span id="estado" aria-live="polite"></span>
+    </footer>
+  </main>
+</body>
+</html>

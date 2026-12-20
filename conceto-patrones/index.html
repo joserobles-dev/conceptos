@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patrones Full Stack Visual · HTML/CSS/JS y PHP</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <h1>Patrones full stack: diseño, flujo HTTP y fiabilidad</h1>
+      <p>Compara el enfoque ad hoc frente al patrón aplicado en HTML/CSS/JS y PHP 8.</p>
+    </header>
+
+    <section class="controles" aria-label="Filtrar por familia de patrón">
+      <div class="grupo" role="group" aria-label="Familia">
+        <button type="button" data-familia="todos" aria-pressed="true">Todas</button>
+        <button type="button" data-familia="diseno" aria-pressed="false">Diseño (GoF)</button>
+        <button type="button" data-familia="arquitectura" aria-pressed="false">Arquitectura</button>
+        <button type="button" data-familia="http" aria-pressed="false">HTTP / Fiabilidad</button>
+      </div>
+    </section>
+
+    <nav id="tabs-patrones" class="tabs" aria-label="Patrones full stack"></nav>
+
+    <section class="controles" aria-label="Filtros de código">
+      <div class="grupo" role="group" aria-label="Lenguaje">
+        <button type="button" data-lang="web" aria-pressed="true">HTML / CSS / JS</button>
+        <button type="button" data-lang="php" aria-pressed="false">PHP 8</button>
+      </div>
+      <div class="grupo" role="group" aria-label="Enfoque">
+        <button type="button" data-modo="sin" aria-pressed="false">Sin patrón</button>
+        <button type="button" data-modo="con" aria-pressed="true">Con patrón</button>
+      </div>
+    </section>
+
+    <article class="tarjeta">
+      <h2 id="titulo-patron"></h2>
+      <p id="resumen-patron"></p>
+      <div id="diagrama-patron" class="diagrama" role="img"></div>
+      <pre><code id="codigo-patron"></code></pre>
+      <p id="nota-patron" class="nota"></p>
+    </article>
+
+    <section class="tarjeta" aria-label="Laboratorio de Idempotency-Key en PHP">
+      <h2>Laboratorio HTTP: Idempotency-Key en vivo</h2>
+      <p>Pulsa dos veces «Confirmar pedido» con la misma clave: PHP devuelve el mismo pedido sin duplicar el cobro.</p>
+      <form id="idem-form" class="controles">
+        <label>
+          Clave de idempotencia
+          <input id="idem-clave" name="clave" type="text" required>
+        </label>
+        <label>
+          Importe (€)
+          <input name="importe" type="number" step="0.01" value="29.90" required>
+        </label>
+        <div class="grupo">
+          <button type="submit">Confirmar pedido</button>
+          <button id="idem-nueva-clave" type="button">Nueva clave</button>
+        </div>
+      </form>
+      <pre><code id="idem-salida">Envía el pedido dos veces seguidas para comprobar la respuesta repetida.</code></pre>
+    </section>
+
+    <section class="tarjeta" aria-label="Prueba interactiva de patrones">
+      <div class="controles">
+        <h2>Prueba interactiva: ¿qué patrón resuelve este caso?</h2>
+        <strong id="quiz-marcador">Aciertos: 0 / 0 (0%)</strong>
+      </div>
+      <p id="quiz-meta"></p>
+      <pre><code id="quiz-codigo"></code></pre>
+      <div id="quiz-opciones" class="grupo" role="group" aria-label="Elegir patrón"></div>
+      <p id="quiz-feedback" class="nota" aria-live="polite">
+        Elige el patrón que encaja mejor con el problema descrito.
+      </p>
+      <div class="grupo">
+        <button id="quiz-siguiente" type="button">Siguiente reto</button>
+        <button id="quiz-reiniciar" type="button">Reiniciar marcador</button>
+      </div>
+    </section>
+
+    <footer class="pie">
+      <button id="btn-exportar" type="button">Copiar ficha en Base64 (ES2026)</button>
+      <span id="estado" aria-live="polite"></span>
+    </footer>
+  </main>
+</body>
+</html>

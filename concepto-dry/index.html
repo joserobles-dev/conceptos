@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DRY Visual · HTML/CSS/JS y PHP</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <h1>DRY visual: una sola fuente de verdad</h1>
+      <p>Compara conocimiento duplicado frente a DRY real en HTML/CSS/JS y PHP 8, y distingue cuándo no conviene abstraer.</p>
+    </header>
+
+    <nav id="tabs-dry" class="tabs" aria-label="Conceptos DRY"></nav>
+
+    <section class="controles" aria-label="Filtros">
+      <div class="grupo" role="group" aria-label="Lenguaje">
+        <button type="button" data-lang="web" aria-pressed="true">HTML / CSS / JS</button>
+        <button type="button" data-lang="php" aria-pressed="false">PHP 8</button>
+      </div>
+      <div class="grupo" role="group" aria-label="Enfoque">
+        <button type="button" data-modo="wet" aria-pressed="false">WET (repetido)</button>
+        <button type="button" data-modo="dry" aria-pressed="true">DRY (fuente única)</button>
+      </div>
+    </section>
+
+    <article class="tarjeta">
+      <h2 id="titulo-dry"></h2>
+      <p id="resumen-dry"></p>
+      <div id="diagrama-dry" class="diagrama" role="img"></div>
+      <pre><code id="codigo-dry"></code></pre>
+      <p id="nota-dry" class="nota"></p>
+    </article>
+
+    <section class="tarjeta" aria-label="Laboratorio DRY con PHP">
+      <h2>Fuente única compartida con PHP</h2>
+      <p>Tanto el cliente como el servidor calculan el total usando las reglas publicadas por <code>api/dry.php</code>.</p>
+      <form id="dry-form" class="controles">
+        <label>
+          Base imponible (€)
+          <input name="base" type="number" step="0.01" value="100.00" required>
+        </label>
+        <label>
+          Tipo de IVA
+          <select id="dry-tipo-iva" name="tipo">
+            <option value="general">general</option>
+          </select>
+        </label>
+        <button type="submit">Calcular desde fuente única</button>
+      </form>
+      <pre><code id="dry-salida">Cargando reglas desde api/dry.php...</code></pre>
+    </section>
+
+    <section class="tarjeta" aria-label="Prueba interactiva DRY">
+      <div class="controles">
+        <h2>Prueba interactiva: ¿aplicar DRY o dejar separado?</h2>
+        <strong id="quiz-marcador">Aciertos: 0 / 0 (0%)</strong>
+      </div>
+      <p id="quiz-meta"></p>
+      <pre><code id="quiz-codigo"></code></pre>
+      <div id="quiz-opciones" class="grupo" role="group" aria-label="Decisión sobre el fragmento"></div>
+      <p id="quiz-feedback" class="nota" aria-live="polite">
+        Decide si hay duplicación real de conocimiento o si es una coincidencia accidental.
+      </p>
+      <div class="grupo">
+        <button id="quiz-siguiente" type="button">Siguiente reto</button>
+        <button id="quiz-reiniciar" type="button">Reiniciar marcador</button>
+      </div>
+    </section>
+
+    <footer class="pie">
+      <button id="btn-exportar" type="button">Copiar ficha en Base64 (ES2026)</button>
+      <span id="estado" aria-live="polite"></span>
+    </footer>
+  </main>
+</body>
+</html>
