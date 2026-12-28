@@ -1,0 +1,5 @@
+/* El color principal está repetido tres veces.
+   Muévelo a --color-principal en :root y usa var(--color-principal). */
+.btn-primario { background: #1d4e89; color: #fff; }
+.enlace-destacado { color: #1d4e89; }
+.caja-oferta { border-left: 4px solid #1d4e89; }

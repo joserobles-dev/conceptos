@@ -1,0 +1,6 @@
+/* RETO CSS · O — Para un tipo de alerta nuevo hoy hay que copiar todo.
+   Deja en .alerta lo común (padding 8px, borde de 2px, border-radius 8px) y crea las variantes
+   .alerta--info (#1d4e89) y .alerta--error (#d62839) que SOLO cambian el color del borde.
+   En el HTML se usan así: class="alerta alerta--info" */
+.alerta-info  { padding: 8px; border: 2px solid; border-radius: 8px; border-color: #1d4e89; }
+.alerta-error { padding: 8px; border: 2px solid; border-radius: 8px; border-color: #d62839; }

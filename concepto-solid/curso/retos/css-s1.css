@@ -1,0 +1,5 @@
+/* RETO CSS · S — Si la marca cambia de color hoy hay que editar tres sitios.
+   Haz que el color de marca viva en UN solo lugar (:root) y que los componentes lo usen. */
+.tarjeta { background: #1d4e89; color: #fff; padding: 16px; border-radius: 12px; }
+.boton   { background: #1d4e89; color: #fff; border: 0; padding: 8px 14px; border-radius: 8px; }
+.aviso   { border-left: 6px solid #1d4e89; padding: 8px; }

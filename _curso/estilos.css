@@ -1,0 +1,13 @@
+:root{--bg:#eef3f6;--panel:#fff;--ink:#14213d;--muted:#52607a;--ok:#1e8e5a;--bad:#d62839;--line:#c9d6e0;--blue:#1d4e89;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b2d;--panel:#172840;--ink:#f1f5f9;--muted:#a9b7cc;--ok:#4cc38a;--bad:#ff6b7a;--line:#2c4262;--blue:#7fb2f0}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:780px;margin:0 auto;padding:20px 16px 48px}h1,h2{margin:18px 0 4px}.sub{color:var(--muted);margin:0 0 8px}
+nav.pasos{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}nav.pasos a{padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}nav.pasos a.ac{border-color:var(--blue);font-weight:700}
+.grupos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.grupos button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+details.card{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+code,pre,textarea{font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace}pre{background:var(--bg);padding:10px;border-radius:10px;overflow-x:auto;white-space:pre-wrap}
+.fila{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 8px;border-radius:8px;border:2px solid transparent}.fila code{flex:1;overflow-x:auto;white-space:pre}
+[data-ok=true]{border-color:var(--ok)!important}[data-ok=false]{border-color:var(--bad)!important}
+select,button{font:inherit;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:6px 10px}button{cursor:pointer;margin:6px 6px 0 0}button:disabled{opacity:.5;cursor:not-allowed}button.p{background:var(--blue);border-color:var(--blue);color:#fff}
+textarea{width:100%;min-height:220px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px;tab-size:2}
+.ok{color:var(--ok)}.ko{color:var(--bad)}.det{color:var(--muted);font-size:.9rem;margin-left:1.6em}ul{list-style:none;padding:0}.res{font-weight:700}

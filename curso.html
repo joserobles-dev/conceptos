@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Curso paso a paso · Ingeniería web para no programadores</title>
+  <link rel="stylesheet" href="./_curso/estilos.css">
+  <script type="module" src="./_curso/nav.js"></script>
+  <style>
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 16px; }
+    .mod { background: #fff; border: 1px solid #d9e1ec; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .mod h2 { margin: 0; font-size: 1.15rem; }
+    .mod p { margin: 0; color: #4a5568; font-size: .95rem; }
+    .stats { display: flex; flex-direction: column; gap: 4px; font-size: .88rem; color: #2d3748; background: #f7fafc; padding: 10px; border-radius: 8px; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .acciones a { display: inline-block; padding: 6px 10px; border-radius: 8px; text-decoration: none; font-size: .88rem; border: 1px solid #cbd5e0; color: #1d4e89; background: #fff; }
+    .acciones a.pri { background: #1d4e89; color: #fff; border-color: #1d4e89; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Curso paso a paso</h1>
+    <p class="sub">Ingeniería web explicada con un restaurante: entender jugando, reconocer en casos reales y practicar en el laboratorio. · <a href="./index.html">← Portal visual</a></p>
+    <section id="modulos" class="grid" aria-label="Módulos del curso"></section>
+  </main>
+  <script>
+    const MODULOS = [
+      { carpeta: "concepto-solid", titulo: "1. SOLID", desc: "Cinco principios para repartir responsabilidades y desacoplar piezas.", kRest: "solid-rest", tRest: 5, kGal: "solid-galeria", tGal: 100, kLab: "solid", tLab: 45 },
+      { carpeta: "concepto-dry", titulo: "2. DRY", desc: "Una sola fuente de verdad para valores, reglas, estructuras y datos.", kRest: "dry-rest", tRest: 5, kGal: "dry-galeria", tGal: 80, kLab: "dry", tLab: 32 },
+      { carpeta: "concepto-kiss-yagni", titulo: "3. KISS y YAGNI", desc: "Soluciones simples hoy, sin construir para un futuro imaginario.", kRest: "kiss-rest", tRest: 5, kGal: "kiss-galeria", tGal: 80, kLab: "kiss", tLab: 32 },
+      { carpeta: "conceto-patrones", titulo: "4. Patrones", desc: "Soluciones probadas de diseño, flujo HTTP y fiabilidad.", kRest: "patrones-rest", tRest: 8, kGal: "patrones-galeria", tGal: 96, kLab: "patrones", tLab: 32 },
+      { carpeta: "concepto-arquitectura", titulo: "5. Arquitectura", desc: "Capas, módulos, hexagonal y onion para ordenar un proyecto.", kRest: "arq-rest", tRest: 5, kGal: "arq-galeria", tGal: 80, kLab: "arquitectura", tLab: 32 },
+    ];
+    const leerObj = (k) => { try { return Object.keys(JSON.parse(localStorage.getItem(k) || "{}")).length; } catch { return 0; } };
+    const leerArr = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]").length; } catch { return 0; } };
+    const cont = document.querySelector("#modulos");
+    MODULOS.forEach((m) => {
+      const r = leerObj(m.kRest), g = leerObj(m.kGal), l = leerArr(`lab:${m.kLab}:hechos`);
+      const art = document.createElement("article");
+      art.className = "mod";
+      art.innerHTML = `
+        <h2>${m.titulo}</h2>
+        <p>${m.desc}</p>
+        <div class="stats">
+          <span>1. Entender (restaurante): <b>${r}/${m.tRest}</b></span>
+          <span>2. Reconocer (galería): <b>${g}/${m.tGal}</b></span>
+          <span>3. Practicar (laboratorio): <b>${l}/${m.tLab}</b></span>
+        </div>
+        <div class="acciones">
+          <a class="pri" href="./${m.carpeta}/curso/restaurante.html">1. Restaurante</a>
+          <a href="./${m.carpeta}/curso/galeria.html">2. Galería</a>
+          <a href="./${m.carpeta}/curso/">3. Laboratorio</a>
+          <a href="./${m.carpeta}/">Portal</a>
+        </div>`;
+      cont.append(art);
+    });
+  </script>
+</body>
+</html>

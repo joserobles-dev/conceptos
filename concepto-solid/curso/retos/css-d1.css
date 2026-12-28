@@ -1,0 +1,5 @@
+/* Los componentes dependen de valores fijos quemados en vez de un contrato (--acento).
+   Define --acento: #1d4e89 en :root y úsalo en .cabecera, .enlace y .etiqueta. */
+.cabecera { background: #1d4e89; color: #fff; }
+.enlace { color: #1d4e89; }
+.etiqueta { border: 2px solid #1d4e89; }

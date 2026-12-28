@@ -1,0 +1,11 @@
+/* Este CSS intenta centrar .caja con márgenes fijos y position absolute.
+   Usa CSS Grid nativo en .contenedor: display: grid; place-items: center; */
+.contenedor {
+  position: relative;
+  height: 200px;
+}
+.caja {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}

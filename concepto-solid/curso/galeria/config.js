@@ -1,0 +1,3 @@
+window.CASOS=[];
+window.CARGAR=(k,rows)=>rows.forEach((r,i)=>CASOS.push({id:k+(i+1),nivel:r[0],e:r[1],t:r[2],esc:r[3],src:r[4],l:r[5],ok:r[6],m:[r[7],r[8]],pz:r[9],cod:r[10]}));
+window.GAL={clave:"solid-galeria",titulo:"SOLID en casos reales",sub:"Lee el caso, decide qué principio rompe (o si no hay nada que arreglar) y elige el arreglo. Los casos suben de nivel y las letras van mezcladas.",pregunta:"¿Qué principio rompe?",rompe:(l)=>"Rompe la "+l+".",pista:"No es esa. Piensa en qué cambia, qué promete o de qué depende.",letras:[["S","Una cosa, un motivo"],["O","Añadir sin tocar"],["L","Sin sorpresas"],["I","A medida"],["D","Pide qué, no a quién"],["N","Ninguno: así está bien"]],niveles:[[1,"Primeros pasos"],[2,"Código real"],[3,"Matices y trampas"]]};

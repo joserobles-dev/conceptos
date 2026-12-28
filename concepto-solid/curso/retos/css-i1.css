@@ -1,0 +1,7 @@
+/* .todo-en-uno obliga a llevar relleno, borde y sombra aunque solo quieras una cosa.
+   Separa en tres clases pequeñas: .con-relleno (padding: 12px), .con-borde (border: 2px solid #1d4e89) y .con-sombra (border-radius: 8px). */
+.todo-en-uno {
+  padding: 12px;
+  border: 2px solid #1d4e89;
+  border-radius: 8px;
+}
