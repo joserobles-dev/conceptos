@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Probar retos CSS · _curso/dev</title>
+  <link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+  <main>
+    <h1>Diagnóstico de retos CSS</h1>
+    <p class="sub">Abre esta página desde XAMPP (<code>http://localhost/conceptos/_curso/dev/probar-css.html</code>). Comprueba que el reto inicial falle y la solución pase en iframe real.</p>
+    <div id="salida"><p>Ejecutando pruebas CSS…</p></div>
+  </main>
+  <script type="module">
+    const SOLS_CSS = {
+      "concepto-solid/s-esc-css": `:root { --color-marca: #1d4e89; }\n.tarjeta { background: var(--color-marca); color: #fff; }\n.boton { background: var(--color-marca); color: #fff; }\n.aviso { border-left: 6px solid var(--color-marca); }`,
+      "concepto-solid/o-esc-css": `.alerta { padding: 8px; border: 2px solid; border-radius: 8px; }\n.alerta--info { border-color: #1d4e89; }\n.alerta--error { border-color: #d62839; }`,
+      "concepto-solid/l-esc-css": `.boton { display: inline-flex; padding: 8px 16px; background: #1d4e89; color: #fff; }\n.boton--peligro { background: #d62839; }`,
+      "concepto-solid/i-esc-css": `.con-relleno { padding: 12px; }\n.con-borde { border: 2px solid #1d4e89; }\n.con-sombra { border-radius: 8px; }`,
+      "concepto-solid/d-esc-css": `:root { --acento: #1d4e89; }\n.cabecera { background: var(--acento); color: #fff; }\n.enlace { color: var(--acento); }\n.etiqueta { border: 2px solid var(--acento); }`,
+      "concepto-dry/v-esc-2": `:root { --color-principal: #1d4e89; }\n.btn-primario { background: var(--color-principal); color: #fff; }\n.enlace-destacado { color: var(--color-principal); }\n.caja-oferta { border-left: 4px solid var(--color-principal); }`,
+      "concepto-kiss-yagni/p-esc-2": `.contenedor { display: grid; place-items: center; height: 200px; }`,
+    };
+
+    async function evaluarCss(spec, cssCode) {
+      const fr = document.createElement("iframe");
+      fr.style.cssText = "position:absolute;left:-9999px;width:300px;height:200px";
+      fr.srcdoc = `<style>${cssCode}</style>${spec.html}`;
+      document.body.append(fr);
+      await new Promise((r) => (fr.onload = r));
+      const d = fr.contentDocument, w = fr.contentWindow, root = d.documentElement;
+      const v = spec.variable, def = v ? w.getComputedStyle(root).getPropertyValue(v).trim() : "";
+      if (v) root.style.setProperty(v, "red");
+      const g = (q, p) => w.getComputedStyle(d.querySelector(q))[p];
+      const reglas = [...d.styleSheets].flatMap((h) => [...h.cssRules]);
+      const checks = [
+        ...(v ? [[`Define ${v} en :root`, def !== ""]] : []),
+        ...spec.checks.map(([n, q, p, e = "rgb(255, 0, 0)"]) => [n, g(q, p) === e]),
+        ...(spec.sinRepetir || []).map(([f, p]) => [`${f} no repite ${p}`, !reglas.some((r) => r.selectorText?.includes(f) && r.style.getPropertyValue(p))]),
+      ];
+      fr.remove();
+      return checks;
+    }
+
+    const CONCEPTS = ["concepto-solid", "concepto-dry", "concepto-kiss-yagni"];
+    const out = document.querySelector("#salida");
+    out.replaceChildren();
+
+    for (const c of CONCEPTS) {
+      const { EJ } = await import(`../../${c}/curso/ejercicios.js`);
+      for (const ex of EJ.filter((e) => e.tipo === "codigo" && e.run === "css")) {
+        const key = `${c}/${ex.id}`;
+        const orig = await (await fetch(`../../${c}/curso/${ex.archivo}`)).text();
+        const rOrig = await evaluarCss(ex.spec, orig);
+        const rSol = await evaluarCss(ex.spec, SOLS_CSS[key] || "");
+        const fallaInicial = rOrig.some(([, ok]) => !ok);
+        const pasaSol = rSol.every(([, ok]) => ok);
+        const p = document.createElement("p");
+        p.className = fallaInicial && pasaSol ? "res ok" : "res";
+        p.textContent = `${fallaInicial && pasaSol ? "✓" : "✗"} ${key} · inicial falla: ${fallaInicial ? "sí" : "no"} · solución pasa: ${pasaSol ? "sí" : "no"} (${rSol.filter(([, ok]) => ok).length}/${rSol.length})`;
+        out.append(p);
+      }
+    }
+  </script>
+</body>
+</html>

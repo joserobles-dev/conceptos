@@ -25,11 +25,11 @@
   </main>
   <script>
     const MODULOS = [
-      { carpeta: "concepto-solid", titulo: "1. SOLID", desc: "Cinco principios para repartir responsabilidades y desacoplar piezas.", kRest: "solid-rest", tRest: 5, kGal: "solid-galeria", tGal: 100, kLab: "solid", tLab: 45 },
-      { carpeta: "concepto-dry", titulo: "2. DRY", desc: "Una sola fuente de verdad para valores, reglas, estructuras y datos.", kRest: "dry-rest", tRest: 5, kGal: "dry-galeria", tGal: 80, kLab: "dry", tLab: 32 },
-      { carpeta: "concepto-kiss-yagni", titulo: "3. KISS y YAGNI", desc: "Soluciones simples hoy, sin construir para un futuro imaginario.", kRest: "kiss-rest", tRest: 5, kGal: "kiss-galeria", tGal: 80, kLab: "kiss", tLab: 32 },
+      { carpeta: "concepto-solid", titulo: "1. SOLID", desc: "Cinco principios para repartir responsabilidades y desacoplar piezas.", kRest: "solid-rest", tRest: 6, kGal: "solid-galeria", tGal: 100, kLab: "solid", tLab: 45 },
+      { carpeta: "concepto-dry", titulo: "2. DRY", desc: "Una sola fuente de verdad para valores, reglas, estructuras y datos.", kRest: "dry-rest", tRest: 6, kGal: "dry-galeria", tGal: 80, kLab: "dry", tLab: 32 },
+      { carpeta: "concepto-kiss-yagni", titulo: "3. KISS y YAGNI", desc: "Soluciones simples hoy, sin construir para un futuro imaginario.", kRest: "kiss-rest", tRest: 6, kGal: "kiss-galeria", tGal: 80, kLab: "kiss", tLab: 32 },
       { carpeta: "conceto-patrones", titulo: "4. Patrones", desc: "Soluciones probadas de diseño, flujo HTTP y fiabilidad.", kRest: "patrones-rest", tRest: 8, kGal: "patrones-galeria", tGal: 96, kLab: "patrones", tLab: 32 },
-      { carpeta: "concepto-arquitectura", titulo: "5. Arquitectura", desc: "Capas, módulos, hexagonal y onion para ordenar un proyecto.", kRest: "arq-rest", tRest: 5, kGal: "arq-galeria", tGal: 80, kLab: "arquitectura", tLab: 32 },
+      { carpeta: "concepto-arquitectura", titulo: "5. Arquitectura", desc: "Capas, módulos, hexagonal y onion para ordenar un proyecto.", kRest: "arq-rest", tRest: 6, kGal: "arq-galeria", tGal: 80, kLab: "arquitectura", tLab: 32 },
     ];
     const leerObj = (k) => { try { return Object.keys(JSON.parse(localStorage.getItem(k) || "{}")).length; } catch { return 0; } };
     const leerArr = (k) => { try { return JSON.parse(localStorage.getItem(k) || "[]").length; } catch { return 0; } };
