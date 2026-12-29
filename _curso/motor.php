@@ -33,7 +33,7 @@ function curso_endpoint(string $base): void {
         if (!preg_match('/^[a-z0-9-]+$/', $id) || !is_file("$base/tests/$id.php")) { throw new RuntimeException('Prueba no encontrada.'); }
         if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             $local = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
-            if (!$local || ($_SERVER['HTTP_X_LAB'] ?? '') !== '1') { http_response_code(403); throw new RuntimeException('Por seguridad, el código PHP solo se ejecuta desde esta misma máquina (localhost).'); }
+            if (!$local || ($_SERVER['HTTP_X_LAB'] ?? '') !== '1') { http_response_code(403); throw new RuntimeException('Por seguridad, el código PHP solo se ejecuta desde tu propio ordenador (localhost). Descarga el curso y ábrelo con XAMPP en http://localhost/conceptos/ para probar ejercicios PHP.'); }
             $in = json_decode((string) file_get_contents('php://input'), true);
             $tmp = sys_get_temp_dir() . '/lab-alumno-' . uniqid() . '.php';
             file_put_contents($tmp, (string) ($in['codigo'] ?? ''));

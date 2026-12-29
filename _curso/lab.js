@@ -33,7 +33,19 @@ function tarjeta(ex){const d=el("details","card"),sm=el("summary",0,(hechos.has(
   if(ok){hechos.add(ex.id);sl(K("hechos"),JSON.stringify([...hechos]));sm.textContent="✓ "+ex.titulo+" · "+ex.lang;prog()}};
  bp.onclick=()=>{if(n<ex.pistas.length){pis.append(el(n===ex.pistas.length-1&&ex.tipo==="codigo"?"pre":"p",0,ex.pistas[n]));n++;bp.textContent=n<ex.pistas.length?`Pedir pista (${n+1}/${ex.pistas.length})`:"Sin más pistas"}};
  d.append(bc,bp,sal,pis);return d}
-const app=document.querySelector("#app"),tabs=el("div","grupos"),cont=el("div");app.append(tabs,cont);
+const app=document.querySelector("#app"),tabs=el("div","grupos"),cont=el("div");
+if(!["localhost","127.0.0.1","::1"].includes(location.hostname)){
+ const av=document.createElement("details");av.className="card";
+ av.innerHTML=`<summary>🔒 Estás en un servidor público: ¿por qué los ejercicios de escribir PHP no se ejecutan aquí?</summary>
+ <p>Dejar que cualquier visitante ejecute código PHP en un servidor público sería como dejar que cualquiera entre en la cocina del restaurante a encender los fogones. Por seguridad, aquí funcionan el restaurante, la galería, observar, completar y los retos de <strong>JS</strong> y <strong>CSS</strong>; los de <strong>escribir PHP</strong> solo corren en tu propio ordenador.</p>
+ <p><strong>Cómo probar los retos de PHP paso a paso (sin saber programar):</strong></p>
+ <ol><li>Descarga o descomprime la carpeta <code>conceptos</code> dentro de <code>C:\\xampp\\htdocs\\</code> (o la carpeta <code>htdocs</code> de tu XAMPP).</li>
+ <li>Abre <strong>XAMPP Control Panel</strong> y pulsa <strong>Start</strong> en <strong>Apache</strong>.</li>
+ <li>Abre tu navegador y entra en <code>http://localhost/conceptos/curso.html</code>.</li>
+ <li>Vuelve a este paso <strong>3 · Practicar</strong> y pulsa <em>Comprobar</em> en cualquier ejercicio PHP.</li></ol>`;
+ app.append(av);
+}
+app.append(tabs,cont);
 const con=g=>EJ.some(e=>e.grupo===g.id);
 function mostrar(gid){cont.replaceChildren();for(const b of tabs.children)b.setAttribute("aria-pressed",String(b.dataset.g===gid));
  for(const n of NIVELES){const l=EJ.filter(e=>e.grupo===gid&&e.nivel===n.id);if(!l.length)continue;const s=el("section");s.append(el("h2",0,n.t),el("p","sub",n.d),...l.map(tarjeta));cont.append(s)}}

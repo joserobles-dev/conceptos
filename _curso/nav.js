@@ -198,6 +198,48 @@ function inyectarEstilos() {
       padding: 6px 8px;
       color: #334155;
     }
+    .b64-info {
+      margin-top: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: #1e293b;
+      font-size: 0.88rem;
+    }
+    .b64-info summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #1d4e89;
+    }
+    .b64-flujo {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    @media (max-width: 640px) {
+      .b64-flujo { grid-template-columns: 1fr; }
+      .b64-flecha { text-align: center; }
+    }
+    .b64-caja {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .b64-caja strong { display: block; margin-bottom: 4px; font-size: 0.84rem; }
+    .b64-caja code {
+      display: block;
+      font-size: 0.78rem;
+      color: #334155;
+      word-break: break-all;
+      background: #f1f5f9;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .b64-flecha { font-size: 1.3rem; font-weight: 700; color: #0f766e; }
   `;
   document.head.append(st);
 }
@@ -282,6 +324,38 @@ function montarNav() {
   });
 
   main.prepend(nav);
+
+  const btnExportar = document.querySelector("#btn-exportar");
+  const pie = btnExportar?.closest("footer");
+  if (btnExportar && pie && !document.querySelector(".b64-info")) {
+    const info = document.createElement("details");
+    info.className = "b64-info";
+    info.innerHTML = `
+      <summary>ℹ️ ¿Para qué sirve «Copiar ficha en Base64 (ES2026)»?</summary>
+      <p style="margin:8px 0 0">Sirve para empaquetar la ficha que estás viendo en una sola línea de texto compacto y copiarla al portapapeles (por ejemplo para pegarla en una nota o chat), usando una novedad de JavaScript 2026.</p>
+      <div class="b64-flujo">
+        <div class="b64-caja">
+          <strong>📄 Tienes esto (la ficha visible)</strong>
+          <code>{ "tema": "...", "lang": "web", "codigo": "..." }</code>
+        </div>
+        <div class="b64-flecha">→</div>
+        <div class="b64-caja">
+          <strong>📋 Obtienes esto (en tu portapapeles)</strong>
+          <code id="b64-preview">eyJ0ZW1hIjoiRFJZIiwibGFuZyI6IndlYiIsImNvZGlnbyI6Ii4uLiJ9</code>
+        </div>
+      </div>
+    `;
+    pie.insertAdjacentElement("afterend", info);
+    btnExportar.addEventListener("click", () => {
+      info.open = true;
+      setTimeout(async () => {
+        try {
+          const txt = await navigator.clipboard.readText();
+          if (txt) document.querySelector("#b64-preview").textContent = txt.length > 56 ? txt.slice(0, 56) + "…" : txt;
+        } catch {}
+      }, 150);
+    });
+  }
 }
 
 if (document.readyState === "loading") {

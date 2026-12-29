@@ -100,7 +100,13 @@ Además de las guías visuales, el repositorio incluye [`curso.html`](curso.html
 
 Toda la web comparte una barra de navegación global ([`_curso/nav.js`](_curso/nav.js)) con migas de pan, selector de temas, botón de **Glosario** en lenguaje llano y aviso si se abre por `file://`.
 
-> **Nota sobre hosting público**: en el paso 3 (Laboratorio), los retos de escribir PHP (`_curso/motor.php`) solo ejecutan código del alumno cuando la petición llega desde `localhost` (`127.0.0.1` / `::1`) por seguridad. En un hosting público funcionarán con normalidad el restaurante, la galería, los ejercicios de observar/completar y los retos de JS y CSS.
+> **Nota sobre hosting público**: en el paso 3 (Laboratorio), los retos de escribir PHP (`_curso/motor.php`) solo ejecutan código del alumno cuando la petición llega desde `localhost` (`127.0.0.1` / `::1`) por seguridad (como no dejar entrar a cualquiera en la cocina a encender los fogones). En un hosting público funcionarán con normalidad el restaurante, la galería, los ejercicios de observar/completar y los retos de JS y CSS.
+>
+> **Para probar también los retos de escribir PHP en tu ordenador (sin saber programar):**
+> 1. Descarga o descomprime la carpeta `conceptos` dentro de `C:\xampp\htdocs\` (o la carpeta `htdocs` de tu XAMPP).
+> 2. Abre **XAMPP Control Panel** y pulsa **Start** en **Apache**.
+> 3. Abre tu navegador y entra en `http://localhost/conceptos/curso.html`.
+> 4. Entra en el paso **3 · Practicar** y pulsa *Comprobar* en cualquier ejercicio PHP.
 
 ## Verificación (`_curso/dev/`)
 
