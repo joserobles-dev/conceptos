@@ -90,6 +90,28 @@ Y añadir en la cabecera un enlace de vuelta al índice:
 <a class="enlace-volver" href="../">← Volver a Conceptos</a>
 ```
 
+## Curso «paso a paso» (para no programadores)
+
+Además de las guías visuales, el repositorio incluye [`curso.html`](curso.html), un curso guiado con la metáfora de un restaurante dividido en tres pasos por cada concepto (`<concepto>/curso/`):
+
+1. **Entender (`restaurante.html`)**: juego interactivo por niveles (6 niveles en SOLID, DRY, KISS/YAGNI y Arquitectura; 8 en Patrones).
+2. **Reconocer (`galeria.html`)**: casos reales clasificados en 3 niveles, incluyendo ~25 % de casos «cuándo NO aplicar» (`100` en SOLID, `80` en DRY, `80` en KISS/YAGNI, `96` en Patrones, `80` en Arquitectura).
+3. **Practicar (`index.php`)**: laboratorio con ejercicios de observar, completar y escribir código JS, CSS y PHP (`45` en SOLID, `32` en cada uno de los otros cuatro).
+
+Toda la web comparte una barra de navegación global ([`_curso/nav.js`](_curso/nav.js)) con migas de pan, selector de temas, botón de **Glosario** en lenguaje llano y aviso si se abre por `file://`.
+
+> **Nota sobre hosting público**: en el paso 3 (Laboratorio), los retos de escribir PHP (`_curso/motor.php`) solo ejecutan código del alumno cuando la petición llega desde `localhost` (`127.0.0.1` / `::1`) por seguridad. En un hosting público funcionarán con normalidad el restaurante, la galería, los ejercicios de observar/completar y los retos de JS y CSS.
+
+## Verificación (`_curso/dev/`)
+
+```bash
+node _curso/dev/probar-paginas.cjs
+node _curso/dev/probar-retos.mjs
+python _curso/dev/probar-retos-php.py
+```
+
+Para probar los 7 retos CSS en un `<iframe>` real en el navegador, abre `_curso/dev/probar-css.html` desde el servidor web.
+
 ## Licencia
 
 Distribuido bajo licencia MIT. Consulta el archivo `LICENSE` para más detalles.

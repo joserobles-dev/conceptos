@@ -20,7 +20,7 @@
 <body>
   <main>
     <h1>Curso paso a paso</h1>
-    <p class="sub">Ingeniería web explicada con un restaurante: entender jugando, reconocer en casos reales y practicar en el laboratorio. · <a href="./index.html">← Portal visual</a></p>
+    <p class="sub">Ingeniería web explicada con un restaurante: entender jugando, reconocer en casos reales y practicar en el laboratorio. · <a href="./index.html">← Portal visual</a> · <button type="button" id="btn-reiniciar" style="padding:3px 9px;border-radius:8px;border:1px solid #cbd5e0;background:#fff;color:#4a5568;cursor:pointer;font-size:.82rem;">Reiniciar progreso</button></p>
     <section id="modulos" class="grid" aria-label="Módulos del curso"></section>
   </main>
   <script>
@@ -53,6 +53,19 @@
           <a href="./${m.carpeta}/">Portal</a>
         </div>`;
       cont.append(art);
+    });
+    document.querySelector("#btn-reiniciar").addEventListener("click", () => {
+      if (!confirm("¿Seguro que quieres borrar todo tu progreso guardado en este navegador?")) return;
+      MODULOS.forEach((m) => {
+        localStorage.removeItem(m.kRest);
+        localStorage.removeItem(m.kGal);
+        localStorage.removeItem(`lab:${m.kLab}:hechos`);
+      });
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("lab:") && k.includes(":borrador:")) localStorage.removeItem(k);
+      }
+      location.reload();
     });
   </script>
 </body>

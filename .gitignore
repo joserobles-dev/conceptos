@@ -1,5 +1,6 @@
 # Registros y archivos temporales de PHP y de los laboratorios locales
 *.log
+*.zip
 patrones_idempotencia.json
 arq_hex_reservas.json
 reservas.json
