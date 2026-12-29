@@ -332,7 +332,7 @@ function montarNav() {
     info.className = "b64-info";
     info.innerHTML = `
       <summary>ℹ️ ¿Para qué sirve «Copiar ficha en Base64 (ES2026)»?</summary>
-      <p style="margin:8px 0 0">Sirve para empaquetar la ficha que estás viendo en una sola línea de texto compacto y copiarla al portapapeles (por ejemplo para pegarla en una nota o chat), usando una novedad de JavaScript 2026.</p>
+      <p style="margin:8px 0 6px"><strong>¿Para qué querrías hacer esto?</strong> Si solo estás aprendiendo, <em>no necesitas usarlo</em>: es sobre todo una demostración de una novedad de JavaScript 2026. En la práctica sirve cuando quieres enviar o guardar una ficha con código y saltos de línea en un sitio donde se rompería el formato (por ejemplo, dentro de una URL, un formulario o una herramienta automática): al pasarla a Base64 queda en <strong>una sola línea de letras y números</strong> que no se descuadra nunca y luego se puede volver a leer tal cual.</p>
       <div class="b64-flujo">
         <div class="b64-caja">
           <strong>📄 Tienes esto (la ficha visible)</strong>
